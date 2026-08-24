@@ -4,7 +4,11 @@ Upload a draft social post as a PDF or an image (scanned/screenshotted), and get
 like an editor's desk copy: extracted text, hashtags/mentions/links highlighted inline, and a
 margin of concrete engagement suggestions.
 
-**Live demo:** _add your deployed URL here after following the deployment steps below_
+**Live demo:** https://social-media-content-analyzer-liart.vercel.app/
+
+> Note: the backend runs on Render's free tier, which spins down after 15 minutes of inactivity.
+> The first request after idle can take 30–50 seconds to respond while it wakes up — that's
+> expected, not a bug.
 
 ---
 
@@ -37,8 +41,7 @@ social-media-content-analyzer/
     └── src/components/          UploadZone, Workspace, AnnotatedText, StatsPanel, SuggestionMargin
 ```
 
-Frontend and backend are separate deployables (static site + API service) so each can live on a
-free tier without needing a server for static file hosting.
+Frontend and backend are deployed separately: backend on Render, frontend on Vercel.
 
 ## Tech stack
 
@@ -68,21 +71,15 @@ Open `http://localhost:5173`, drop in a PDF or image, and you're done.
 ## Deployment (both free)
 
 **Backend → Render**
-1. Push this repo to GitHub.
-2. On [Render](https://render.com): New → Web Service → connect the repo, set root directory to
-   `backend`.
-3. Build command: `npm install`. Start command: `npm start`.
-4. Add environment variable `GROQ_API_KEY` if you want the AI pass (optional).
-5. Deploy. Copy the resulting URL, e.g. `https://sca-backend.onrender.com`.
+1. New Web Service → connect this repo, root directory `backend`.
+2. Build command: `npm install`. Start command: `npm start`.
+3. (Optional) Add `GROQ_API_KEY` environment variable for the AI pass.
+4. Deploy. Copy the resulting URL, e.g. `https://sca-backend-xxxx.onrender.com`.
 
 **Frontend → Vercel**
-1. On [Vercel](https://vercel.com): New Project → import the repo, set root directory to
-   `frontend`.
-2. Framework preset: Vite. Build command: `npm run build`. Output directory: `dist`.
-3. Add environment variable `VITE_API_BASE` = your Render backend URL from above.
-4. Deploy.
-
-(Netlify works the same way for the frontend if you prefer it.)
+1. New Project → import this repo, root directory `frontend`. Framework: Vite.
+2. Add environment variable `VITE_API_BASE` = your Render backend URL from above.
+3. Deploy.
 
 ## Error handling & UX notes
 
